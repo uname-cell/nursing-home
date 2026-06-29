@@ -1,0 +1,1299 @@
+/**
+ * 全局样式文件 - 拟物化设计
+ * 设计风格：Skeuomorphism（拟物化）
+ * 主色调：金属蓝 #1e3a5f
+ * 特点：模拟真实材质、渐变、纹理、立体感、高光和阴影
+ */
+
+/* ==================== CSS变量定义 ==================== */
+:root {
+  /* 主色调 - 金属蓝 */
+  --primary-color: #1e3a5f;
+  --primary-rgb: 30, 58, 95;
+  --primary-light: #2d5a8a;
+  --primary-dark: #152a45;
+  
+  /* 语义色 */
+  --success-color: #2e7d32;
+  --warning-color: #ed6c02;
+  --danger-color: #c62828;
+  --info-color: #0277bd;
+  
+  /* 页面背景 - 皮革纹理 */
+  --page-bg: linear-gradient(135deg, #e8dfd6 0%, #d4c8bc 50%, #c9bdb0 100%);
+  --page-bg-color: #d4c8bc;
+  
+  /* 金属效果 */
+  --metal-gradient: linear-gradient(180deg, #d1d5db 0%, #9ca3af 50%, #6b7280 100%);
+  --metal-border: 1px solid #4b5563;
+  
+  /* 木质效果 */
+  --wood-bg: linear-gradient(90deg, #8b5a2b 0%, #a0522d 25%, #8b4513 50%, #a0522d 75%, #8b5a2b 100%);
+  
+  /* 皮革效果 */
+  --leather-bg: linear-gradient(145deg, #654321 0%, #4a3520 100%);
+  
+  /* 阴影 - 立体效果 */
+  --shadow-raised: 
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-pressed: 
+    0 -1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-deep: 
+    0 8px 16px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  
+  /* 圆角规范 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  /* 过渡动效 */
+  --transition-base: all 0.2s ease-out;
+  --transition-fast: all 0.15s ease;
+  
+  /* 文字颜色 */
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-light: #f9fafb;
+  
+  /* 边框颜色 */
+  --border-color: #9ca3af;
+}
+
+/* ==================== 拟物化卡片 - 纸张效果 ==================== */
+.skeu-card {
+  background: linear-gradient(145deg, #fefefe 0%, #f5f5f5 100%);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-lg);
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: var(--transition-base);
+}
+
+.skeu-card:hover {
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 8px 20px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ==================== 拟物化按钮 - 金属效果 ==================== */
+.skeu-button {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%);
+  border: 1px solid #0f172a;
+  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.3) inset,
+    0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-base);
+  cursor: pointer;
+}
+
+.skeu-button:hover {
+  background: linear-gradient(180deg, #5a7bc7 0%, #1f3058 100%);
+}
+
+.skeu-button:active {
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 1px 0 rgba(0, 0, 0, 0.3) inset,
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(1px);
+}
+
+/* ==================== 拟物化输入框 - 凹陷效果 ==================== */
+.skeu-input {
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%);
+  border: 1px solid #9ca3af;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  color: var(--text-primary);
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.1) inset;
+  transition: var(--transition-base);
+}
+
+.skeu-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 6px rgba(30, 58, 95, 0.2) inset,
+    0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+/* ==================== 页面容器 ==================== */
+.page-container {
+  min-height: 100vh;
+  background: var(--page-bg);
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==================== 统计卡片 ==================== */
+.stat-card {
+  background: linear-gradient(145deg, #fefefe 0%, #f5f5f5 100%);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%);
+  color: white;
+  box-shadow: var(--shadow-raised);
+}
+
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ==================== 搜索区域卡片 ==================== */
+.search-card {
+  background: linear-gradient(145deg, #fefefe 0%, #f5f5f5 100%);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== 表格容器卡片 ==================== */
+.table-card {
+  background: linear-gradient(145deg, #fefefe 0%, #f5f5f5 100%);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== Element Plus 筛选框样式覆盖 ==================== */
+.el-select {
+  min-width: 180px;
+}
+
+.search-form .el-select,
+.filter-form .el-select {
+  min-width: 200px;
+}
+
+/* ==================== Element Plus 输入框样式覆盖（拟物化） ==================== */
+.el-input .el-input__wrapper,
+.el-input__wrapper,
+body .el-input__wrapper {
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+  transition: var(--transition-base) !important;
+  padding: 4px 12px !important;
+}
+
+.el-input .el-input__wrapper:hover,
+body .el-input__wrapper:hover {
+  border-color: var(--primary-light) !important;
+}
+
+.el-input .el-input__wrapper.is-focus,
+body .el-input__wrapper.is-focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 6px rgba(30, 58, 95, 0.2) inset,
+    0 0 0 3px rgba(30, 58, 95, 0.1) !important;
+}
+
+/* 下拉框选择器 */
+.el-select .el-select__wrapper,
+body .el-select__wrapper {
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+  padding: 4px 12px !important;
+}
+
+.el-select .el-select__wrapper:hover,
+body .el-select__wrapper:hover {
+  border-color: var(--primary-light) !important;
+}
+
+.el-select .el-select__wrapper.is-focused,
+body .el-select__wrapper.is-focused {
+  border-color: var(--primary-color) !important;
+}
+
+/* ==================== Element Plus 按钮样式覆盖（拟物化） ==================== */
+.el-button,
+body .el-button {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border: 1px solid #0f172a !important;
+  border-radius: var(--radius-md) !important;
+  color: white !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.3) inset,
+    0 4px 8px rgba(0, 0, 0, 0.3) !important;
+  transition: var(--transition-base) !important;
+  font-weight: 600 !important;
+}
+
+.el-button span {
+  color: white !important;
+}
+
+.el-button:hover,
+body .el-button:hover {
+  background: linear-gradient(180deg, #5a7bc7 0%, #1f3058 100%) !important;
+}
+
+.el-button:active,
+body .el-button:active {
+  box-shadow: 
+    0 -1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 1px 0 rgba(0, 0, 0, 0.3) inset,
+    0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(1px) !important;
+}
+
+/* 成功按钮 */
+.el-button--success,
+body .el-button--success {
+  background: linear-gradient(180deg, #4caf50 0%, #1b5e20 100%) !important;
+  border-color: #1b5e20 !important;
+}
+
+.el-button--success:hover {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%) !important;
+}
+
+/* 危险按钮 */
+.el-button--danger,
+body .el-button--danger {
+  background: linear-gradient(180deg, #ef5350 0%, #b71c1c 100%) !important;
+  border-color: #b71c1c !important;
+}
+
+.el-button--danger:hover {
+  background: linear-gradient(180deg, #f44336 0%, #c62828 100%) !important;
+}
+
+/* 警告按钮 */
+.el-button--warning,
+body .el-button--warning {
+  background: linear-gradient(180deg, #ffa726 0%, #e65100 100%) !important;
+  border-color: #e65100 !important;
+}
+
+.el-button--warning:hover {
+  background: linear-gradient(180deg, #ffb74d 0%, #ef6c00 100%) !important;
+}
+
+/* 信息按钮 */
+.el-button--info,
+body .el-button--info {
+  background: linear-gradient(180deg, #42a5f5 0%, #0d47a1 100%) !important;
+  border-color: #0d47a1 !important;
+}
+
+/* 默认按钮 */
+.el-button--default,
+body .el-button--default {
+  background: linear-gradient(180deg, #f5f5f5 0%, #bdbdbd 100%) !important;
+  border-color: #9e9e9e !important;
+  color: var(--text-primary) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.el-button--default span {
+  color: var(--text-primary) !important;
+}
+
+.el-button--default:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%) !important;
+}
+
+/* ==================== Element Plus 卡片样式覆盖（拟物化） ==================== */
+.el-card,
+body .el-card {
+  background: linear-gradient(145deg, #fefefe 0%, #f5f5f5 100%) !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ==================== Element Plus 弹窗样式覆盖（拟物化） ==================== */
+.el-dialog,
+body .el-dialog {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 2px solid #9ca3af !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-deep) !important;
+  overflow: hidden !important;
+}
+
+.el-dialog__header {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  padding: 16px 20px !important;
+  margin-right: 0 !important;
+  border-bottom: 1px solid #0f172a !important;
+}
+
+.el-dialog__title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  color: white !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.el-dialog__headerbtn {
+  width: 28px !important;
+  height: 28px !important;
+  background: linear-gradient(180deg, #f5f5f5 0%, #bdbdbd 100%) !important;
+  border: 1px solid #9e9e9e !important;
+  border-radius: 50% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  color: var(--text-primary) !important;
+}
+
+.el-dialog__body {
+  padding: 24px !important;
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%) !important;
+}
+
+.el-dialog__footer {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  padding: 16px 20px !important;
+  border-top: 1px solid #9ca3af !important;
+}
+
+/* ==================== Element Plus 表格样式覆盖（拟物化） ==================== */
+.el-table,
+body .el-table {
+  background: linear-gradient(180deg, #fefefe 0%, #f5f5f5 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden !important;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1) inset,
+    0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.el-table td,
+.el-table th {
+  padding: 12px !important;
+  border-bottom: 1px solid #d1d5db !important;
+}
+
+.el-table__header-wrapper th {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.el-table__row:hover > td {
+  background: linear-gradient(180deg, #f0f4f8 0%, #e8ecf0 100%) !important;
+}
+
+/* ==================== Element Plus 分页样式覆盖（拟物化） ==================== */
+.el-pagination {
+  margin-top: 20px !important;
+  justify-content: center !important;
+}
+
+.el-pagination .el-pager li {
+  background: linear-gradient(180deg, #f5f5f5 0%, #d1d5db 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-sm) !important;
+  margin: 0 2px !important;
+  font-weight: 500 !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-pagination .el-pager li:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%) !important;
+}
+
+.el-pagination .el-pager li.is-active {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  color: white !important;
+  border-color: #0f172a !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.el-pagination button {
+  background: linear-gradient(180deg, #f5f5f5 0%, #d1d5db 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+/* ==================== Element Plus 标签样式覆盖（拟物化） ==================== */
+.el-tag {
+  border-radius: var(--radius-sm) !important;
+  padding: 4px 12px !important;
+  font-weight: 500 !important;
+  box-shadow: 
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.el-tag--primary {
+  background: linear-gradient(180deg, #5a7bc7 0%, #2d4a7a 100%) !important;
+  border: 1px solid #1e3a5f !important;
+  color: white !important;
+}
+
+.el-tag--success {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%) !important;
+  border: 1px solid #1b5e20 !important;
+  color: white !important;
+}
+
+.el-tag--warning {
+  background: linear-gradient(180deg, #ffb74d 0%, #ef6c00 100%) !important;
+  border: 1px solid #e65100 !important;
+  color: white !important;
+}
+
+.el-tag--danger {
+  background: linear-gradient(180deg, #ef5350 0%, #c62828 100%) !important;
+  border: 1px solid #b71c1c !important;
+  color: white !important;
+}
+
+.el-tag--info {
+  background: linear-gradient(180deg, #64b5f6 0%, #1565c0 100%) !important;
+  border: 1px solid #0d47a1 !important;
+  color: white !important;
+}
+
+/* ==================== Element Plus 消息提示样式覆盖（拟物化） ==================== */
+.el-message {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+/* ==================== Element Plus 表单项样式覆盖 ==================== */
+.el-form-item__label {
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* ==================== 通用工具类 ==================== */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.table-toolbar-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.table-toolbar-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ==================== Element Plus Radio 单选框样式覆盖（拟物化） ==================== */
+.el-radio__inner {
+  width: 18px !important;
+  height: 18px !important;
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-radio__input.is-checked .el-radio__inner {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset !important;
+}
+
+.el-radio__inner::after {
+  width: 6px !important;
+  height: 6px !important;
+  background: white !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.el-radio-button__inner {
+  background: linear-gradient(180deg, #f5f5f5 0%, #d1d5db 100%) !important;
+  border: 1px solid #9ca3af !important;
+  padding: 10px 20px !important;
+  box-shadow: var(--shadow-raised) !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-radio-button:first-child .el-radio-button__inner {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm) !important;
+}
+
+.el-radio-button:last-child .el-radio-button__inner {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  color: white !important;
+  border-color: #0f172a !important;
+  box-shadow: var(--shadow-pressed) !important;
+}
+
+/* ==================== Element Plus Checkbox 复选框样式覆盖（拟物化） ==================== */
+.el-checkbox__inner {
+  width: 18px !important;
+  height: 18px !important;
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset !important;
+}
+
+.el-checkbox__inner::after {
+  border-color: white !important;
+  border-width: 2px !important;
+}
+
+/* ==================== Element Plus Switch 开关样式覆盖（拟物化） ==================== */
+.el-switch__core {
+  height: 24px !important;
+  min-width: 44px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #bdbdbd 0%, #9e9e9e 100%) !important;
+  border: 1px solid #757575 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) inset !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-switch.is-checked .el-switch__core {
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%) !important;
+  border-color: #1b5e20 !important;
+}
+
+.el-switch__core .el-switch__action {
+  width: 20px !important;
+  height: 20px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%) !important;
+  border: 1px solid #bdbdbd !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ==================== Element Plus DatePicker 日期选择器样式覆盖（拟物化） ==================== */
+.el-date-editor .el-input__wrapper {
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+}
+
+.el-picker-panel {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+.el-date-table td.current span {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-date-table td.today span {
+  color: var(--primary-color) !important;
+  font-weight: 700 !important;
+}
+
+/* ==================== Element Plus Upload 上传组件样式覆盖（拟物化） ==================== */
+.el-upload-dragger {
+  background: linear-gradient(180deg, #f9fafb 0%, #e5e7eb 100%) !important;
+  border: 2px dashed #9ca3af !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) inset !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-upload-dragger:hover {
+  border-color: var(--primary-color) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%) !important;
+}
+
+/* ==================== Element Plus Dropdown 下拉菜单样式覆盖（拟物化） ==================== */
+.el-dropdown-menu {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-deep) !important;
+  padding: 4px !important;
+}
+
+.el-dropdown-menu__item {
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 16px !important;
+  transition: var(--transition-fast) !important;
+}
+
+.el-dropdown-menu__item:hover {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+}
+
+/* ==================== Element Plus Tabs 标签页样式覆盖（拟物化） ==================== */
+.el-tabs__nav-wrap {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 4px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+}
+
+.el-tabs__item {
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 20px !important;
+  transition: var(--transition-base) !important;
+  color: var(--text-secondary) !important;
+}
+
+.el-tabs__item:hover {
+  color: var(--primary-color) !important;
+}
+
+.el-tabs__item.is-active {
+  color: white !important;
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  box-shadow: var(--shadow-raised) !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.el-tabs__active-bar {
+  display: none !important;
+}
+
+/* ==================== Element Plus Select 下拉弹出层样式覆盖（拟物化） ==================== */
+.el-select-dropdown {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-deep) !important;
+  padding: 4px !important;
+}
+
+.el-select-dropdown__item {
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 16px !important;
+  transition: var(--transition-fast) !important;
+}
+
+.el-select-dropdown__item:hover {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+}
+
+.el-select-dropdown__item.is-selected {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* ==================== Element Plus Textarea 文本域样式覆盖（拟物化） ==================== */
+.el-textarea__inner {
+  background: linear-gradient(180deg, #e5e7eb 0%, #f9fafb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+  padding: 12px 16px !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-textarea__inner:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2) inset !important;
+}
+
+/* ==================== Element Plus Tooltip 提示框样式覆盖（拟物化） ==================== */
+.el-tooltip__popper {
+  background: linear-gradient(180deg, #374151 0%, #1f2937 100%) !important;
+  border: 1px solid #111827 !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+/* ==================== Element Plus Avatar 头像样式覆盖（拟物化） ==================== */
+.el-avatar {
+  background: linear-gradient(145deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  border: 2px solid #9ca3af !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ==================== Element Plus Empty 空状态样式覆盖 ==================== */
+.el-empty__description {
+  color: var(--text-muted) !important;
+}
+
+/* ==================== Element Plus Carousel 轮播图样式覆盖（拟物化） ==================== */
+.el-carousel__container {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-deep) !important;
+  border: 2px solid #9ca3af !important;
+}
+
+.el-carousel__button {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%) !important;
+  border: 1px solid #6b7280 !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-carousel__indicator.is-active .el-carousel__button {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border-color: #0f172a !important;
+}
+
+/* ==================== Element Plus Backtop 回到顶部样式覆盖（拟物化） ==================== */
+.el-backtop {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border: 1px solid #0f172a !important;
+  border-radius: 50% !important;
+  color: white !important;
+  box-shadow: var(--shadow-raised) !important;
+  transition: var(--transition-base) !important;
+}
+
+.el-backtop:hover {
+  background: linear-gradient(180deg, #5a7bc7 0%, #1f3058 100%) !important;
+}
+
+.el-backtop:active {
+  box-shadow: var(--shadow-pressed) !important;
+}
+
+/* ==================== Element Plus MessageBox 消息框样式覆盖（拟物化） ==================== */
+.el-message-box {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 2px solid #9ca3af !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+.el-message-box__header {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #9ca3af !important;
+}
+
+.el-message-box__headerbtn {
+  width: 24px !important;
+  height: 24px !important;
+  background: linear-gradient(180deg, #f5f5f5 0%, #bdbdbd 100%) !important;
+  border: 1px solid #9e9e9e !important;
+  border-radius: 50% !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+/* ==================== Element Plus Notification 通知样式覆盖（拟物化） ==================== */
+.el-notification {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+/* ==================== Element Plus Loading 加载样式覆盖 ==================== */
+.el-loading-mask {
+  background-color: rgba(212, 200, 188, 0.9) !important;
+}
+
+.el-loading-spinner .path {
+  stroke: var(--primary-color) !important;
+}
+
+/* ==================== Element Plus Progress 进度条样式覆盖 ==================== */
+.el-progress-bar__outer {
+  background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%) !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 100px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+}
+
+.el-progress-bar__inner {
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%) !important;
+  border-radius: 100px !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset !important;
+}
+
+/* ==================== Element Plus Badge 徽章样式覆盖 ==================== */
+.el-badge__content {
+  background: linear-gradient(180deg, #ef5350 0%, #b71c1c 100%) !important;
+  border: 1px solid #7f1d1d !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+/* ==================== Element Plus Steps 步骤条样式覆盖 ==================== */
+.el-step__icon {
+  width: 32px !important;
+  height: 32px !important;
+  background: linear-gradient(180deg, #f5f5f5 0%, #d1d5db 100%) !important;
+  border: 1px solid #9ca3af !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-step__head.is-process .el-step__icon {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border-color: #0f172a !important;
+  color: white !important;
+}
+
+.el-step__head.is-finish .el-step__icon {
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%) !important;
+  border-color: #1b5e20 !important;
+  color: white !important;
+}
+
+/* ==================== Element Plus Timeline 时间线样式覆盖 ==================== */
+.el-timeline-item__node {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border: 1px solid #0f172a !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+/* ==================== Element Plus Collapse 折叠面板样式覆盖 ==================== */
+.el-collapse {
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.el-collapse-item__header {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  border-bottom: 1px solid #9ca3af !important;
+  padding: 16px 20px !important;
+}
+
+.el-collapse-item__wrap {
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%) !important;
+}
+
+.el-collapse-item__content {
+  padding: 16px 20px !important;
+}
+
+/* ==================== Element Plus Slider 滑块样式覆盖 ==================== */
+.el-slider__runway {
+  height: 8px !important;
+  background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%) !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 100px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) inset !important;
+}
+
+.el-slider__bar {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border-radius: 100px !important;
+}
+
+.el-slider__button {
+  width: 20px !important;
+  height: 20px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%) !important;
+  border: 2px solid #9ca3af !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+/* ==================== Element Plus Menu 菜单样式覆盖 ==================== */
+.el-menu {
+  background: linear-gradient(180deg, #f5f5f5 0%, #e5e7eb 100%) !important;
+  border: none !important;
+}
+
+.el-menu-item {
+  transition: var(--transition-base) !important;
+}
+
+.el-menu-item:hover {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+}
+
+.el-menu-item.is-active {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  color: white !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+/* ==================== Element Plus Alert 警告样式覆盖 ==================== */
+.el-alert {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-alert--success {
+  background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 100%) !important;
+  border: 1px solid #4caf50 !important;
+}
+
+.el-alert--warning {
+  background: linear-gradient(180deg, #ffe0b2 0%, #ffcc80 100%) !important;
+  border: 1px solid #ff9800 !important;
+}
+
+.el-alert--error {
+  background: linear-gradient(180deg, #ffcdd2 0%, #ef9a9a 100%) !important;
+  border: 1px solid #f44336 !important;
+}
+
+.el-alert--info {
+  background: linear-gradient(180deg, #bbdefb 0%, #90caf9 100%) !important;
+  border: 1px solid #2196f3 !important;
+}
+
+/* ==================== Element Plus Divider 分割线样式覆盖 ==================== */
+.el-divider {
+  border-color: #9ca3af !important;
+}
+
+.el-divider__text {
+  background: var(--page-bg-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ==================== Element Plus InputNumber 数字输入框样式覆盖 ==================== */
+.el-input-number__decrease,
+.el-input-number__increase {
+  background: linear-gradient(180deg, #f5f5f5 0%, #d1d5db 100%) !important;
+  border: none !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-input-number__decrease:hover,
+.el-input-number__increase:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%) !important;
+}
+
+.el-input-number__decrease:active,
+.el-input-number__increase:active {
+  box-shadow: var(--shadow-pressed) !important;
+}
+
+/* ==================== Element Plus Transfer 穿梭框样式覆盖 ==================== */
+.el-transfer-panel {
+  background: linear-gradient(145deg, #fefefe 0%, #f0f0f0 100%) !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+.el-transfer-panel__header {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%) !important;
+  border-bottom: 1px solid #9ca3af !important;
+}
+
+.el-transfer__button {
+  background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+  border: 1px solid #0f172a !important;
+  border-radius: 50% !important;
+  color: white !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-transfer__button:active {
+  box-shadow: var(--shadow-pressed) !important;
+}
+
+/* ==================== Element Plus Scrollbar 滚动条样式覆盖 ==================== */
+.el-scrollbar__thumb {
+  background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%) !important;
+  border: 1px solid #4b5563 !important;
+  border-radius: 10px !important;
+}
+
+.el-scrollbar__thumb:hover {
+  background: linear-gradient(180deg, #6b7280 0%, #4b5563 100%) !important;
+}
+
+/* ==================== 全局滚动条样式 ==================== */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%);
+  border: 1px solid #9ca3af;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%);
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6b7280 0%, #4b5563 100%);
+}
+
+/* ==================== 全局字体平滑 ==================== */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== 全局选中文本样式 ==================== */
+::selection {
+  background: rgba(30, 58, 95, 0.3);
+  color: var(--text-primary);
+}
+
+/* ==================== 焦点可访问性样式 ==================== */
+:focus-visible {
+  outline: 2px solid var(--primary-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==================== 禁用状态通用样式 ==================== */
+.is-disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* ==================== 按钮禁用状态优化 ==================== */
+.el-button.is-disabled {
+  background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%) !important;
+  color: #6b7280 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* ==================== 表格操作列按钮优化 ==================== */
+.el-table .cell .el-button + .el-button {
+  margin-left: 4px !important;
+}
+
+/* ==================== 状态标签颜色 ==================== */
+.status-tag--success {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%) !important;
+  color: white !important;
+}
+
+.status-tag--warning {
+  background: linear-gradient(180deg, #ffb74d 0%, #ef6c00 100%) !important;
+  color: white !important;
+}
+
+.status-tag--danger {
+  background: linear-gradient(180deg, #ef5350 0%, #c62828 100%) !important;
+  color: white !important;
+}
+
+.status-tag--info {
+  background: linear-gradient(180deg, #64b5f6 0%, #1565c0 100%) !important;
+  color: white !important;
+}
+
+/* ==================== 统计卡片网格布局 ==================== */
+.stat-cards {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ==================== 图片相关 ==================== */
+.avatar-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #9ca3af;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.cover-image {
+  width: 60px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid #9ca3af;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== 拟物化徽章样式 ==================== */
+.skeu-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-raised);
+}
+
+.skeu-badge--primary {
+  background: linear-gradient(180deg, #5a7bc7 0%, #2d4a7a 100%);
+  color: white;
+  border: 1px solid #1e3a5f;
+}
+
+.skeu-badge--success {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+  color: white;
+  border: 1px solid #1b5e20;
+}
+
+.skeu-badge--warning {
+  background: linear-gradient(180deg, #ffb74d 0%, #ef6c00 100%);
+  color: white;
+  border: 1px solid #e65100;
+}
+
+.skeu-badge--danger {
+  background: linear-gradient(180deg, #ef5350 0%, #c62828 100%);
+  color: white;
+  border: 1px solid #b71c1c;
+}
+
+/* ==================== 表格遮罩层 ==================== */
+.el-overlay {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ==================== link按钮样式 ==================== */
+.el-button.is-link,
+.el-button--primary.is-link {
+  padding: 6px 10px !important;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e5e7eb 100%) !important;
+  border: 1px solid #9ca3af !important;
+  color: var(--primary-color) !important;
+  text-shadow: none !important;
+  box-shadow: var(--shadow-raised) !important;
+}
+
+.el-button.is-link span {
+  color: var(--primary-color) !important;
+}
+
+.el-button.is-link:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%) !important;
+}
+
+.el-button.is-link:active {
+  box-shadow: var(--shadow-pressed) !important;
+}
+
+.el-button--success.is-link span {
+  color: var(--success-color) !important;
+}
+
+.el-button--warning.is-link span {
+  color: var(--warning-color) !important;
+}
+
+.el-button--danger.is-link span {
+  color: var(--danger-color) !important;
+}
+
+.el-button--info.is-link span {
+  color: var(--info-color) !important;
+}
